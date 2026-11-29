@@ -1,0 +1,637 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #faf8f4;
+  color: #29251f;
+  font-family: 'Montserrat', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.announcement {
+  background: #29251f;
+  color: #f5ead6;
+  text-align: center;
+  padding: 11px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.navbar {
+  min-height: 85px;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf8f4;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 37px;
+  letter-spacing: 7px;
+  color: #a47c43;
+  font-weight: 600;
+}
+
+.navbar nav,
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.navbar nav a:hover,
+.nav-icons a:hover {
+  color: #b18b51;
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    linear-gradient(90deg, rgba(22,18,15,.76), rgba(22,18,15,.08)),
+    url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1800') center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 540px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b18b51;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+
+.hero-content > p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 2;
+  max-width: 410px;
+  margin-bottom: 30px;
+  color: #eee8df;
+}
+
+.gold-button {
+  display: inline-block;
+  padding: 16px 26px;
+  background: #b18b51;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.gold-button:hover {
+  background: #8c6837;
+}
+
+.intro,
+.section {
+  padding: 90px 8%;
+  text-align: center;
+}
+
+.intro h2,
+.section-heading h2,
+.story-banner h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 43px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.intro > p:last-child,
+.section-heading > p:last-child {
+  font-size: 12px;
+  color: #77716a;
+  line-height: 2;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 45px;
+  text-align: left;
+}
+
+.collection-card {
+  background: white;
+  overflow: hidden;
+}
+
+.collection-card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.collection-card:hover img {
+  transform: scale(1.04);
+}
+
+.collection-info {
+  padding: 24px;
+}
+
+.collection-info h3,
+.product-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.collection-info p {
+  color: #77716a;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.collection-info a {
+  color: #a47c43;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.products-section {
+  background: #f1ede6;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.product-card {
+  text-align: left;
+  background: #faf8f4;
+  padding-bottom: 20px;
+}
+
+.product-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.product-card h3,
+.product-card p,
+.product-card button {
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+.product-card h3 {
+  font-size: 20px;
+}
+
+.product-card p {
+  font-size: 13px;
+  color: #a47c43;
+  margin-bottom: 15px;
+}
+
+.product-card button {
+  width: calc(100% - 30px);
+  padding: 12px;
+  background: transparent;
+  border: 1px solid #b18b51;
+  color: #8c6837;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.product-card button:hover {
+  background: #b18b51;
+  color: white;
+}
+
+.story-banner {
+  padding: 90px 20px;
+  text-align: center;
+  background: #302921;
+  color: white;
+}
+
+.story-banner h2 {
+  margin-bottom: 28px;
+}
+
+.footer {
+  padding: 50px 20px;
+  text-align: center;
+  background: #faf8f4;
+}
+
+.footer .logo {
+  margin-bottom: 12px;
+}
+
+.footer p {
+  color: #77716a;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navbar nav,
+  .nav-icons {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .navbar {
+    padding: 20px 10px;
+  }
+
+  .logo {
+    font-size: 31px;
+  }
+
+  .navbar nav,
+  .nav-icons {
+    gap: 12px;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 45px 7%;
+  }
+
+  .intro,
+  .section {
+    padding: 65px 6%;
+  }
+
+  .intro h2,
+  .section-heading h2,
+  .story-banner h2 {
+    font-size: 34px;
+  }
+
+  .collection-grid,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-card img {
+    height: 350px;
+  }
+
+  .product-card img {
+    height: 320px;
+  }
+}
+.wishlist-button {
+  display: block;
+  margin: 0 15px 12px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid #d4c2a5;
+  color: #a47c43;
+  cursor: pointer;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+  margin: 12px auto;
+  max-width: 800px;
+  background: white;
+  font-size: 13px;
+}
+
+.cart-item button {
+  padding: 8px 14px;
+  border: 1px solid #b18b51;
+  background: transparent;
+  cursor: pointer;
+}
+.shop-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 35px auto;
+}
+
+.shop-controls input,
+.shop-controls select {
+  padding: 13px 16px;
+  border: 1px solid #d4c2a5;
+  background: #faf8f4;
+  color: #29251f;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  min-width: 180px;
+  outline: none;
+}
+
+.shop-controls input:focus,
+.shop-controls select:focus {
+  border-color: #a47c43;
+}
+
+@media (max-width: 550px) {
+  .shop-controls {
+    flex-direction: column;
+  }
+
+  .shop-controls input,
+  .shop-controls select {
+    width: 100%;
+  }
+}
+.product-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.product-modal-content {
+  position: relative;
+  background: #faf8f4;
+  max-width: 750px;
+  width: 100%;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.product-modal-content img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.product-modal-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.product-modal-content h3 {
+  color: #a47c43;
+  margin-bottom: 15px;
+}
+
+.product-modal-content p {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.close-modal {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .product-modal-content {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+  }
+
+  .product-modal-content img {
+    height: 220px;
+  }
+}
+.checkout-section {
+  max-width: 650px;
+  margin: 70px auto;
+  padding: 40px;
+  background: #faf8f4;
+  text-align: center;
+}
+
+.checkout-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  color: #29251f;
+  margin-bottom: 10px;
+}
+
+.checkout-section p {
+  margin-bottom: 25px;
+  color: #777;
+}
+
+.checkout-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.checkout-section input,
+.checkout-section textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d8c9ae;
+  background: white;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.checkout-section textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.checkout-section button {
+  padding: 15px;
+  cursor: pointer;
+}
+.product-thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.product-thumbnails img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 1px solid #d8c9ae;
+  padding: 3px;
+  transition: 0.3s ease;
+}
+
+.product-thumbnails img:hover {
+  border: 2px solid #a47c43;
+  transform: scale(1.05);
+}
+
+.product-thumbnails .active-thumbnail {
+  border: 2px solid #a47c43;
+}
+.footer-column button {
+  background: transparent;
+  border: 1px solid #a47c43;
+  padding: 9px 20px;
+  color: #a47c43;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.footer-column button:hover {
+  background: #a47c43;
+  color: #ffffff;
+}
+.account-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.account-modal-content {
+  position: relative;
+  background: #faf8f4;
+  width: 100%;
+  max-width: 420px;
+  padding: 45px 35px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.account-modal-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  letter-spacing: 4px;
+  color: #a47c43;
+  margin-bottom: 8px;
+}
+
+.account-subtitle {
+  color: #29251f;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.account-modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.account-modal-content input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d8c9ae;
+  background: white;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.account-modal-content .gold-button {
+  padding: 15px;
+  cursor: pointer;
+}
+
+.account-close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #29251f;
+}
+
+.account-switch {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #777;
+}
+
+.account-switch button {
+  border: none;
+  background: none;
+  color: #a47c43;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 5px;
+}

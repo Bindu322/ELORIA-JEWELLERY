@@ -1,0 +1,99 @@
+.admin-dashboard {
+  min-height: 100vh;
+  padding: 45px 7%;
+  background: #faf8f4;
+  color: #29251f;
+  font-family: Arial, sans-serif;
+}
+
+.admin-dashboard > h1 {
+  text-align: center;
+  color: #a47c43;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  letter-spacing: 6px;
+}
+
+.admin-dashboard > h2 {
+  text-align: center;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+.admin-dashboard > p {
+  text-align: center;
+  color: #777;
+  margin-bottom: 40px;
+}
+
+.admin-form {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid #e5d8c4;
+}
+
+.admin-form h2,
+.admin-products h2 {
+  color: #a47c43;
+  letter-spacing: 2px;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.admin-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d8c9ae;
+  background: #fff;
+  font-size: 14px;
+}
+
+.admin-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin-form button {
+  padding: 15px;
+  background: #a47c43;
+  color: white;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+.admin-products {
+  max-width: 900px;
+  margin: 50px auto;
+}
+
+.admin-products > div {
+  background: white;
+  border: 1px solid #e5d8c4;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.admin-products h3 {
+  color: #29251f;
+}
+
+@media (max-width: 600px) {
+  .admin-dashboard {
+    padding: 25px 5%;
+  }
+
+  .admin-form {
+    padding: 20px;
+  }
+}
