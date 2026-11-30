@@ -8,6 +8,6 @@ RUN chmod +x mvnw
 
 RUN ./mvnw clean package -DskipTests
 
-EXPOSE https://eloria-jewellery.onrender.com
+EXPOSE 8080
 
 CMD ["sh", "-c", "java -jar target/*.jar"]
