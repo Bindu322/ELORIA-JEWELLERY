@@ -7,7 +7,7 @@ function Admin({ onBack}) {
   const [editingProduct, setEditingProduct] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/products')
+    fetch('https://eloria-jewellery.onrender.com/api/products')
       .then(response => response.json())
       .then(data => setProducts(data))
       .catch(error => console.error('Error:', error));
@@ -28,7 +28,7 @@ function Admin({ onBack}) {
   };
   setIsSubmitting(true);
   try {
-    const response = await fetch('http://localhost:8080/api/products', {
+    const response = await fetch('https://eloria-jewellery.onrender.com/api/products', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -55,7 +55,7 @@ function Admin({ onBack}) {
 };
 
     try {
-      const response = await fetch('http://localhost:8080/api/products', {
+      const response = await fetch('https://eloria-jewellery.onrender.com/api/products', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -88,7 +88,7 @@ function Admin({ onBack}) {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/products/${id}`,
+      `https://eloria-jewellery.onrender.com/api/products/${id}`,
       {
         method: 'DELETE'
       }
@@ -124,7 +124,7 @@ const handleEditProduct = async (e) => {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/products/${editingProduct.id}`,
+      `https://eloria-jewellery.onrender.com/api/products/${editingProduct.id}`,
       {
         method: 'PATCH',
         headers: {

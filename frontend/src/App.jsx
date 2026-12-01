@@ -16,7 +16,7 @@ const [showRegister, setShowRegister] = useState(false);
 const [dbProducts, setDbProducts] = useState([]);
 const [showAdmin, setShowAdmin] = useState(false);
 useEffect(() => {
-  fetch('http://localhost:8080/api/products')
+  fetch('https://eloria-jewellery.onrender.com/api/products')
     .then(response => response.json())
     .then(data => {
       const formattedProducts = data.map(product => ({
