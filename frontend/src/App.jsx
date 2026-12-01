@@ -6,7 +6,12 @@ function App() {
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [showCheckout, setShowCheckout] = useState(false);
-  const [search, setSearch] = useState('');
+  const [showPayment, setShowPayment] = useState(false);
+const [paymentMethod, setPaymentMethod] = useState('UPI');
+const [orderPlaced, setOrderPlaced] = useState(false);
+const [paymentProcessing, setPaymentProcessing] = useState(false);
+const [orderId, setOrderId] = useState('');  
+const [search, setSearch] = useState('');
 const [category, setCategory] = useState('All');
 const [sort, setSort] = useState('default');
 const [selectedProduct, setSelectedProduct] = useState(null);
@@ -300,68 +305,168 @@ const filteredProducts = allProducts
             </>
           )}
         </section>
-        {showCheckout && (
+       {showCheckout && (
   <section className="checkout-section">
-    <h2>ELORIALS CHECKOUT</h2>
-    <p>Complete your details to place your order.</p>
+    {!showPayment ? (
+      <>
+        <h2>ELORIA CHECKOUT</h2>
+        <p>Complete your delivery details.</p>
 
-   <form onSubmit={(e) => {
-  e.preventDefault();
+        <h3>
+          Order Total: ₹
+          {cart.reduce(
+            (total, item) => total + item.price * item.quantity,
+            0
+          ).toLocaleString('en-IN')}
+        </h3>
 
-  const formData = new FormData(e.currentTarget);
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          setShowPayment(true);
+        }}>
+          <input
+            type="text"
+            placeholder="Full Name"
+            name="fullName"
+            required
+          />
 
-  const password = formData.get("password");
-  const confirmPassword = formData.get("confirmPassword");
+          <input
+            type="email"
+            placeholder="Email Address"
+            name="email"
+            required
+          />
 
-  if (password !== confirmPassword) {
-    alert("Passwords do not match!");
-    return;
+          <input
+            type="tel"
+            placeholder="Phone Number"
+            name="phone"
+            pattern="[0-9]{10}"
+            required
+          />
+
+          <textarea
+            placeholder="Full Delivery Address"
+            name="address"
+            required
+          />
+
+          <button type="submit" className="gold-button">
+            CONTINUE TO PAYMENT
+          </button>
+        </form>
+      </>
+    ) : paymentProcessing ? (
+  <>
+    <h2>PROCESSING PAYMENT</h2>
+    <p>Please wait while we process your demo payment.</p>
+    <p>Payment method: {paymentMethod}</p>
+
+    <button
+      className="gold-button"
+      onClick={() => {
+        setOrderId('EL' + Date.now().toString().slice(-8));
+        setPaymentProcessing(false);
+        setOrderPlaced(true);
+        setShowCheckout(false);
+        setShowPayment(false);
+        setCart([]);
+      }}
+    >
+      COMPLETE DEMO PAYMENT
+    </button>
+  </>
+) : (
+  <>
+
+        <h3>
+          Amount: ₹
+          {cart.reduce(
+            (total, item) => total + item.price * item.quantity,
+            0
+          ).toLocaleString('en-IN')}
+        </h3>
+
+        <label>
+          <input
+            type="radio"
+            name="payment"
+            value="UPI"
+            checked={paymentMethod === 'UPI'}
+            onChange={(e) => setPaymentMethod(e.target.value)}
+          />
+          UPI
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="payment"
+            value="Card"
+            checked={paymentMethod === 'Card'}
+            onChange={(e) => setPaymentMethod(e.target.value)}
+          />
+          Debit / Credit Card
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="payment"
+            value="COD"
+            checked={paymentMethod === 'COD'}
+            onChange={(e) => setPaymentMethod(e.target.value)}
+          />
+          Cash on Delivery
+        </label>
+
+        <p>
+          Demo payment only. No real money will be charged.
+        </p>
+
+        <button
+          className="gold-button"
+          onClick={() => {
+  if (paymentMethod === 'COD') {
+    setOrderId('EL' + Date.now().toString().slice(-8));
+    setOrderPlaced(true);
+    setShowCheckout(false);
+    setShowPayment(false);
+    setCart([]);
+  } else {
+    setPaymentProcessing(true);
   }
+}}
+        >
+          {paymentMethod === 'COD'
+            ? 'CONFIRM ORDER'
+            : 'PAY NOW (DEMO)'}
+        </button>
 
-  alert("Registration successful!");
-  setShowRegister(false);
-}}>
-
-      <input
-        type="text"
-        placeholder="Full Name"
-        required
-      />
-
-      <input
-        type="email"
-        placeholder="Email Address"
-        required
-      />
-
-      <input
-        type="tel"
-        placeholder="Phone Number"
-        pattern="[0-9]{10}"
-        title="Enter a 10-digit phone number"
-        required
-      />
-
-      <textarea
-        placeholder="Full Delivery Address"
-        required
-      />
-
-      <button type="submit" className="gold-button">
-        PLACE ORDER
-      </button>
-
-      <button
-        type="button"
-        onClick={() => setShowCheckout(false)}
-      >
-        CANCEL
-      </button>
-
-    </form>
+        <button onClick={() => setShowPayment(false)}>
+          BACK
+        </button>
+      </>
+    )}
   </section>
 )}
+{orderPlaced && (
+  <section className="checkout-section">
+    <h2>THANK YOU FOR SHOPPING WITH ELORIA!</h2>
+    <h3>✓ ORDER CONFIRMED</h3>
+    <p>Order ID: {orderId}</p>
+    <p>Your demo order has been placed successfully.</p>
+    <p>Payment method: {paymentMethod}</p>
 
+    <button
+      className="gold-button"
+      onClick={() => setOrderPlaced(false)}
+    >
+      CONTINUE SHOPPING
+    </button>
+  </section>
+)}
         <section className="section products-section" id="wishlist">
           <div className="section-heading">
             <p className="eyebrow">YOUR FAVOURITES</p>
