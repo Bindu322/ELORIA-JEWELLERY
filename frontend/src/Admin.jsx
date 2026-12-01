@@ -1,226 +1,175 @@
 import { useState, useEffect } from 'react';
 import './Admin.css';
 
-function Admin({ onBack}) {
+function Admin({ onBack }) {
   const [products, setProducts] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
 
+  const API = 'https://eloria-jewellery.onrender.com/api/products';
+
+  const fetchProducts = async () => {
+    try {
+      const response = await fetch(API);
+      if (!response.ok) throw new Error('Failed to fetch products');
+      const data = await response.json();
+      setProducts(data);
+    } catch (error) {
+      console.error('Fetch error:', error);
+    }
+  };
+
   useEffect(() => {
-    fetch('https://eloria-jewellery.onrender.com/api/products')
-      .then(response => response.json())
-      .then(data => setProducts(data))
-      .catch(error => console.error('Error:', error));
+    fetchProducts();
   }, []);
 
   const handleAddProduct = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  const form = e.currentTarget;
-  const formData = new FormData(form);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
-  const newProduct = {
-    name: formData.get('name'),
-    description: formData.get('description'),
-    price: Number(formData.get('price')),
-    category: formData.get('category'),
-    imageUrl: formData.get('imageUrl')
-  };
-  setIsSubmitting(true);
-  try {
-    const response = await fetch('https://eloria-jewellery.onrender.com/api/products', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(newProduct)
-    });
+    const newProduct = {
+      name: formData.get('name'),
+      description: formData.get('description'),
+      price: Number(formData.get('price')),
+      category: formData.get('category'),
+      imageUrl: formData.get('imageUrl')
+    };
 
-    if (!response.ok) {
-      throw new Error('Could not add product');
-    }
-
-    const savedProduct = await response.json();
-
-    setProducts(previous => [...previous, savedProduct]);
-
-    form.reset();
-    alert('Product added successfully!');
-
-  } catch (error) {
-    alert('Error adding product!');
-    console.error('Product error:', error);
-  } finally {
-    setIsSubmitting(false);
-};
+    setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://eloria-jewellery.onrender.com/api/products', {
+      const response = await fetch(API, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newProduct)
       });
 
-      if (!response.ok) {
-        throw new Error('Could not add product');
-      }
+      if (!response.ok) throw new Error('Could not add product');
 
       const savedProduct = await response.json();
 
       setProducts(previous => [...previous, savedProduct]);
-
+      form.reset();
       alert('Product added successfully!');
-      e.currentTarget.reset();
-
     } catch (error) {
       alert('Error adding product!');
+      console.error('Product error:', error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDeleteProduct = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this product?')) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API}/${id}`, {
+        method: 'DELETE'
+      });
+
+      if (!response.ok) throw new Error('Delete failed');
+
+      setProducts(previous =>
+        previous.filter(product => product.id !== id)
+      );
+
+      alert('Product deleted successfully!');
+    } catch (error) {
+      alert('Error deleting product!');
       console.error(error);
     }
   };
-  const handleDeleteProduct = async (id) => {
-  const confirmDelete = window.confirm(
-    'Are you sure you want to delete this product?'
-  );
 
-  if (!confirmDelete) return;
+  const handleEditProduct = async (e) => {
+    e.preventDefault();
 
-  try {
-    const response = await fetch(
-      `https://eloria-jewellery.onrender.com/api/products/${id}`,
-      {
-        method: 'DELETE'
-      }
-    );
+    const formData = new FormData(e.currentTarget);
 
-    if (!response.ok) {
-      throw new Error('Delete failed');
+    const updatedProduct = {
+      name: formData.get('name'),
+      description: formData.get('description'),
+      price: Number(formData.get('price')),
+      category: formData.get('category'),
+      imageUrl: formData.get('imageUrl')
+    };
+
+    try {
+      const response = await fetch(
+        `${API}/${editingProduct.id}`,
+        {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updatedProduct)
+        }
+      );
+
+      if (!response.ok) throw new Error('Update failed');
+
+      const savedProduct = await response.json();
+
+      setProducts(previous =>
+        previous.map(product =>
+          product.id === savedProduct.id ? savedProduct : product
+        )
+      );
+
+      setEditingProduct(null);
+      alert('Product updated successfully!');
+    } catch (error) {
+      alert('Error updating product!');
+      console.error(error);
     }
-
-    setProducts(previous =>
-      previous.filter(product => product.id !== id)
-    );
-
-    alert('Product deleted successfully!');
-
-  } catch (error) {
-    alert('Error deleting product!');
-    console.error(error);
-  }
-};
-const handleEditProduct = async (e) => {
-  e.preventDefault();
-
-  const formData = new FormData(e.currentTarget);
-
-  const updatedProduct = {
-    name: formData.get('name'),
-    description: formData.get('description'),
-    price: Number(formData.get('price')),
-    category: formData.get('category'),
-    imageUrl: formData.get('imageUrl')
   };
 
-  try {
-    const response = await fetch(
-      `https://eloria-jewellery.onrender.com/api/products/${editingProduct.id}`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(updatedProduct)
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Update failed');
-    }
-
-    const savedProduct = await response.json();
-
-    setProducts(previous =>
-      previous.map(product =>
-        product.id === savedProduct.id ? savedProduct : product
-      )
-    );
-
-    setEditingProduct(null);
-    alert('Product updated successfully!');
-
-  } catch (error) {
-    alert('Error updating product!');
-    console.error(error);
-  }
-};
-
   return (
-    
     <div className="admin-dashboard">
       <h1>ELORIA</h1>
       <h2>ADMIN DASHBOARD</h2>
-      <button onClick={onBack}>
-  BACK TO WEBSITE
-</button>
+
+      <button onClick={onBack}>BACK TO WEBSITE</button>
+
       <p>Product Management</p>
+
       {editingProduct && (
-  <div className="admin-form">
-    <h2>EDIT PRODUCT</h2>
+        <div className="admin-form">
+          <h2>EDIT PRODUCT</h2>
 
-    <form onSubmit={handleEditProduct}>
-      <input
-        name="name"
-        defaultValue={editingProduct.name}
-        placeholder="Product Name"
-        required
-      />
+          <form onSubmit={handleEditProduct}>
+            <input name="name" defaultValue={editingProduct.name}
+              placeholder="Product Name" required />
 
-      <textarea
-        name="description"
-        defaultValue={editingProduct.description}
-        placeholder="Product Description"
-        required
-      />
+            <textarea name="description"
+              defaultValue={editingProduct.description}
+              placeholder="Product Description" required />
 
-      <input
-        name="price"
-        type="number"
-        defaultValue={editingProduct.price}
-        placeholder="Price"
-        min="1"
-        required
-      />
+            <input name="price" type="number"
+              defaultValue={editingProduct.price}
+              min="1" required />
 
-      <select
-        name="category"
-        defaultValue={editingProduct.category}
-        required
-      >
-        <option value="Gold">Gold</option>
-        <option value="Silver">Silver</option>
-        <option value="Diamond">Diamond</option>
-      </select>
+            <select name="category"
+              defaultValue={editingProduct.category} required>
+              <option value="Gold">Gold</option>
+              <option value="Silver">Silver</option>
+              <option value="Diamond">Diamond</option>
+            </select>
 
-      <input
-        name="imageUrl"
-        type="url"
-        defaultValue={editingProduct.imageUrl}
-        placeholder="Product Image URL"
-        required
-      />
+            <input name="imageUrl" type="url"
+              defaultValue={editingProduct.imageUrl}
+              placeholder="Product Image URL" required />
 
-      <button type="submit">SAVE CHANGES</button>
+            <button type="submit">SAVE CHANGES</button>
 
-      <button
-        type="button"
-        onClick={() => setEditingProduct(null)}
-      >
-        CANCEL
-      </button>
-    </form>
-  </div>
-)}
+            <button type="button"
+              onClick={() => setEditingProduct(null)}>
+              CANCEL
+            </button>
+          </form>
+        </div>
+      )}
 
       <div className="admin-form">
         <h2>ADD NEW PRODUCT</h2>
@@ -228,19 +177,11 @@ const handleEditProduct = async (e) => {
         <form onSubmit={handleAddProduct}>
           <input name="name" placeholder="Product Name" required />
 
-          <textarea
-            name="description"
-            placeholder="Product Description"
-            required
-          />
+          <textarea name="description"
+            placeholder="Product Description" required />
 
-          <input
-            name="price"
-            type="number"
-            placeholder="Price"
-            min="1"
-            required
-          />
+          <input name="price" type="number"
+            placeholder="Price" min="1" required />
 
           <select name="category" required>
             <option value="">Select Category</option>
@@ -249,16 +190,12 @@ const handleEditProduct = async (e) => {
             <option value="Diamond">Diamond</option>
           </select>
 
-          <input
-            name="imageUrl"
-            type="url"
-            placeholder="Product Image URL"
-            required
-          />
+          <input name="imageUrl" type="url"
+            placeholder="Product Image URL" required />
 
-         <button type="submit" disabled={isSubmitting}>
-  {isSubmitting ? 'ADDING PRODUCT...' : 'ADD PRODUCT'}
-</button>
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'ADDING PRODUCT...' : 'ADD PRODUCT'}
+          </button>
         </form>
       </div>
 
@@ -266,20 +203,20 @@ const handleEditProduct = async (e) => {
         <h2>ALL PRODUCTS ({products.length})</h2>
 
         {products.map(product => (
-  <div key={product.id}>
-    <h3>{product.name}</h3>
-    <p>₹{product.price}</p>
-    <p>{product.category}</p>
+          <div key={product.id}>
+            <h3>{product.name}</h3>
+            <p>₹{product.price}</p>
+            <p>{product.category}</p>
 
-    <button onClick={() => setEditingProduct(product)}>
-  EDIT PRODUCT
-</button>
+            <button onClick={() => setEditingProduct(product)}>
+              EDIT PRODUCT
+            </button>
 
-    <button onClick={() => handleDeleteProduct(product.id)}>
-      DELETE PRODUCT
-    </button>
-  </div>
-))}
+            <button onClick={() => handleDeleteProduct(product.id)}>
+              DELETE PRODUCT
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   );
