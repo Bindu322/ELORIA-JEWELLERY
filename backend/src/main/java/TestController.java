@@ -1,4 +1,4 @@
-package com.elorials.backend;
+package com.eloria.backend;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -8,6 +8,6 @@ public class TestController {
 
     @GetMapping("/api/test")
     public String test() {
-        return "ELORIA Backend is Connected Successfully!";
+        return "ELORIA BACKEND WORKING SUCCESSFULLY!";
     }
 }

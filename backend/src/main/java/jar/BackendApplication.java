@@ -1,4 +1,4 @@
-package com.elorials.backend;
+package com.eloria.backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

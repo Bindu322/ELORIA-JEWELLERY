@@ -1,4 +1,4 @@
-package com.elorials.backend.product;
+package com.eloria.backend.product;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
