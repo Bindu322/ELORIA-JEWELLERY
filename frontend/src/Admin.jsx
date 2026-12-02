@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import './Admin.css';
 
 function Admin({ onBack }) {
+  const [customersCount, setCustomersCount] = useState(0);
   const [products, setProducts] = useState([]);
+  const [activeTab, setActiveTab] = useState('overview');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
 
@@ -19,9 +21,27 @@ function Admin({ onBack }) {
     }
   };
 
-  useEffect(() => {
-    fetchProducts();
-  }, []);
+  const fetchCustomerCount = async () => {
+  try {
+    const response = await fetch(
+      'https://eloria-jewellery.onrender.com/api/customers/count'
+    );
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch customer count');
+    }
+
+    const count = await response.json();
+    setCustomersCount(count);
+  } catch (error) {
+    console.error('Customer count error:', error);
+  }
+};
+
+ useEffect(() => {
+  fetchProducts();
+  fetchCustomerCount();
+}, []);
 
   const handleAddProduct = async (e) => {
     e.preventDefault();
@@ -131,8 +151,173 @@ function Admin({ onBack }) {
       <h2>ADMIN DASHBOARD</h2>
 
       <button onClick={onBack}>BACK TO WEBSITE</button>
+      <div className="admin-sidebar">
+  <button onClick={() => setActiveTab('overview')}>
+    OVERVIEW
+  </button>
 
-      <p>Product Management</p>
+  <button onClick={() => setActiveTab('products')}>
+    PRODUCTS
+  </button>
+
+  <button onClick={() => setActiveTab('orders')}>
+    ORDERS
+  </button>
+
+  <button onClick={() => setActiveTab('customers')}>
+    CUSTOMERS
+  </button>
+
+  <button onClick={() => setActiveTab('reports')}>
+    REPORTS
+  </button>
+</div>
+
+
+{activeTab === 'overview' && (
+  <div className="admin-overview">
+    <h2>Dashboard Overview</h2>
+    <p>Welcome to ELORIA Administration</p>
+
+    <div className="admin-stats">
+      <div className="stat-card">
+        <h3>Total Products</h3>
+        <h1>{products.length}</h1>
+        <p>Products in inventory</p>
+      </div>
+
+      <div className="stat-card">
+        <h3>Gold Collection</h3>
+        <h1>{products.filter(p => p.category?.toLowerCase() === 'gold').length}</h1>
+        <p>Gold jewellery items</p>
+      </div>
+
+      <div className="stat-card">
+        <h3>Silver Collection</h3>
+        <h1>{products.filter(p => p.category?.toLowerCase() === 'silver').length}</h1>
+        <p>Silver jewellery items</p>
+      </div>
+
+      <div className="stat-card">
+        <h3>Diamond Collection</h3>
+        <h1>{products.filter(p => p.category?.toLowerCase() === 'diamond').length}</h1>
+        <p>Diamond jewellery items</p>
+      </div>
+    </div>
+
+    <div className="stat-card">
+  <h3>Total Customers</h3>
+  <h1>{customersCount}</h1>
+  <p>Registered customers</p>
+</div>
+
+    <div className="dashboard-panel">
+      <h2>Inventory Summary</h2>
+      <p>Total products currently stored in the ELORIA catalogue.</p>
+      <h1>{products.length} Products</h1>
+    </div>
+  </div>
+)}
+{activeTab === 'orders' && (
+  <div className="admin-overview">
+    <h2>Orders Management</h2>
+    <p>Manage and track customer orders</p>
+
+    <div className="dashboard-panel">
+      <h2>All Orders</h2>
+
+      <div className="orders-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Order Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colSpan="5">No orders available yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+)}
+
+{activeTab === 'customers' && (
+  <div className="admin-overview">
+    <h2>Customers Management</h2>
+    <p>Manage ELORIA customers</p>
+
+    <div className="dashboard-panel">
+      <h2>Customer Directory</h2>
+
+      <div className="orders-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colSpan="4">No customers available yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+)}
+
+{activeTab === 'reports' && (
+  <div className="admin-overview">
+    <h2>Business Reports</h2>
+    <p>ELORIA business performance and inventory reports</p>
+
+    <div className="admin-stats">
+      <div className="stat-card">
+        <h3>Total Products</h3>
+        <h1>{products.length}</h1>
+        <p>Current inventory</p>
+      </div>
+
+      <div className="stat-card">
+        <h3>Gold Products</h3>
+        <h1>{products.filter(p => p.category?.toLowerCase() === 'gold').length}</h1>
+        <p>Gold collection</p>
+      </div>
+
+      <div className="stat-card">
+        <h3>Silver Products</h3>
+        <h1>{products.filter(p => p.category?.toLowerCase() === 'silver').length}</h1>
+        <p>Silver collection</p>
+      </div>
+
+      <div className="stat-card">
+        <h3>Diamond Products</h3>
+        <h1>{products.filter(p => p.category?.toLowerCase() === 'diamond').length}</h1>
+        <p>Diamond collection</p>
+      </div>
+    </div>
+
+    <div className="dashboard-panel">
+      <h2>Sales Report</h2>
+      <p>Sales analytics will be available after connecting the orders database.</p>
+    </div>
+  </div>
+)}
+
+      {activeTab === 'products' && (
+  <>
+    <p>Product Management</p>
 
       {editingProduct && (
         <div className="admin-form">
@@ -218,6 +403,8 @@ function Admin({ onBack }) {
           </div>
         ))}
       </div>
+  </>
+  )}
     </div>
   );
 }
