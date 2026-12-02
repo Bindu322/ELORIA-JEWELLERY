@@ -203,18 +203,49 @@ function Admin({ onBack }) {
         <h1>{products.filter(p => p.category?.toLowerCase() === 'diamond').length}</h1>
         <p>Diamond jewellery items</p>
       </div>
-    </div>
 
-    <div className="stat-card">
-  <h3>Total Customers</h3>
-  <h1>{customersCount}</h1>
-  <p>Registered customers</p>
-</div>
+      <div className="stat-card">
+        <h3>Total Customers</h3>
+        <h1>{customersCount}</h1>
+        <p>Registered customers</p>
+      </div>
+    </div>
 
     <div className="dashboard-panel">
       <h2>Inventory Summary</h2>
       <p>Total products currently stored in the ELORIA catalogue.</p>
       <h1>{products.length} Products</h1>
+    </div>
+
+    <div className="dashboard-panel">
+      <h2>Product Category Analytics</h2>
+      <p>Live distribution of jewellery products by category.</p>
+
+      {['Gold', 'Silver', 'Diamond'].map(category => {
+        const count = products.filter(
+          p => p.category?.toLowerCase() === category.toLowerCase()
+        ).length;
+
+        const percentage = products.length
+          ? (count / products.length) * 100
+          : 0;
+
+        return (
+          <div className="analytics-row" key={category}>
+            <div className="analytics-info">
+              <span>{category}</span>
+              <span>{count} Products ({percentage.toFixed(0)}%)</span>
+            </div>
+
+            <div className="analytics-track">
+              <div
+                className="analytics-fill"
+                style={{ width: `${percentage}%` }}
+              ></div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   </div>
 )}
